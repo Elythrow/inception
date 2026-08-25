@@ -23,3 +23,5 @@ EOF
 else
     echo "[init] datadir exists, skipping"
 fi
+
+exec mysqld --user=mysql --console
