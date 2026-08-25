@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bill Ryan · Resume</title>
+    <!-- Font Awesome 4.5.0 (as mentioned in the resume) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fb;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+            color: #1e2b3a;
+        }
+
+        .resume-card {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 30, 0.25);
+            padding: 2rem 2.5rem;
+            transition: all 0.2s ease;
+        }
+
+        /* header / name + contact */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid #e9edf2;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .name-title h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #0b1a2a;
+        }
+
+        .name-title .tagline {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #3d5a73;
+            margin-top: 0.1rem;
+        }
+
+        .contact-links {
+            text-align: right;
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+
+        .contact-links a {
+            color: #1e4c6b;
+            text-decoration: none;
+            border-bottom: 1px dotted transparent;
+            transition: 0.15s;
+        }
+
+        .contact-links a:hover {
+            border-bottom-color: #1e4c6b;
+        }
+
+        .contact-links .fa {
+            width: 1.4rem;
+            text-align: center;
+            color: #2a5f7a;
+        }
+
+        .contact-links .item {
+            display: inline-block;
+            margin-left: 1.2rem;
+        }
+
+        .contact-links .item:first-child {
+            margin-left: 0;
+        }
+
+        /* sections */
+        .section {
+            margin-top: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #1f3b4f;
+            border-left: 5px solid #4b8bb4;
+            padding-left: 0.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title .fa {
+            margin-right: 0.6rem;
+            color: #2f6f8f;
+            font-size: 1.2rem;
+        }
+
+        /* education / item */
+        .edu-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+        }
+
+        .edu-item .institute {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .edu-item .meta {
+            color: #2d4b61;
+            font-size: 0.95rem;
+        }
+
+        .edu-desc {
+            margin-top: 0.1rem;
+            margin-bottom: 0.3rem;
+            color: #1f3343;
+        }
+
+        .project-item, .exp-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .project-header, .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .project-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #0c283b;
+        }
+
+        .project-name a {
+            color: #1a5276;
+            text-decoration: none;
+            border-bottom: 1px dotted #b0c9db;
+        }
+
+        .project-name a:hover {
+            border-bottom: 1px solid #1a5276;
+        }
+
+        .project-stack {
+            font-size: 0.85rem;
+            background: #eef3f7;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            color: #1c4057;
+            font-weight: 500;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            color: #3d5b6e;
+            margin-top: 0.15rem;
+        }
+
+        .project-desc {
+            margin-top: 0.4rem;
+            padding-left: 0.2rem;
+            list-style: none;
+        }
+
+        .project-desc li {
+            margin-bottom: 0.25rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .project-desc li::before {
+            content: "·";
+            color: #3f7b9c;
+            font-weight: bold;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .badge-list .skill {
+            background: #e3ebf2;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #123141;
+        }
+
+        .badge-list .skill i {
+            margin-right: 0.3rem;
+            color: #2b6f8f;
+        }
+
+        .awards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .awards .award-item {
+            font-size: 1rem;
+        }
+
+        .awards .award-date {
+            color: #2e5775;
+            font-size: 0.9rem;
+        }
+
+        .other-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.8rem;
+            margin-top: 0.3rem;
+        }
+
+        .other-item .info {
+            font-size: 0.98rem;
+        }
+
+        .other-item .info i {
+            width: 1.6rem;
+            color: #26648b;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #dfe7ef;
+            margin: 1.2rem 0;
+        }
+
+        /* small screens */
+        @media (max-width: 700px) {
+            .resume-card {
+                padding: 1.2rem;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .contact-links {
+                text-align: left;
+                margin-top: 0.4rem;
+            }
+            .contact-links .item {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+            .name-title h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-card">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="name-title">
+                <h1>Bill Ryan</h1>
+                <div class="tagline"><i class="fa fa-graduation-cap"></i> M.S. candidate · Information & Communication Eng.</div>
+            </div>
+            <div class="contact-links">
+                <span class="item"><i class="fa fa-envelope"></i> <a href="mailto:yuanbin2014@gmail.com">yuanbin2014@gmail.com</a></span>
+                <span class="item"><i class="fa fa-phone"></i> (+86) 131-221-87xxx</span>
+                <span class="item"><i class="fa fa-linkedin"></i> <a href="#">in/billryan8</a></span>
+            </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section">
+            <div class="section-title"><i class="fa fa-university"></i> Education</div>
+            <div class="edu-item">
+                <span class="institute">Shanghai Jiao Tong University, Shanghai</span>
+                <span class="meta">2013 – 2016 (expected)</span>
+            </div>
+            <div class="edu-desc">M.S. in Information and Communication Engineering · GPA: 3.8/4.0</div>
+            <div class="edu-item" style="margin-top:0.8rem;">
+                <span class="institute">Xidian University, Xi’an, Shaanxi</span>
+                <span class="meta">2009 – 2013</span>
+            </div>
+            <div class="edu-desc">B.E. in Communication Engineering · Dean’s list</div>
+        </div>
+
+        <!-- EXPERIENCE & INTERNSHIP -->
+        <div class="section">
+            <div class="section-title"><i class="fa fa-briefcase"></i> Experience</div>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="project-name">Black Tech Company · Shanghai</span>
+                    <span class="project-stack">Mar 2015 – May 2015</span>
+                </div>
+                <div class="project-meta"><i class="fa fa-tasks"></i> Internship · Backend Developer (mentor: 高富帅xxx)</div>
+                <ul class="project-desc">
+                    <li>Implemented xxx feature, reduced backend resource usage by 8%</li>
+                    <li>Designed and optimized internal API, improved latency by 15%</li>
+                    <li>Collaborated on production monitoring and bug fixing</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="section">
+            <div class="section-title"><i class="fa fa-code"></i> Projects</div>
+
+            <!-- Project 1: COW -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-name"><a href="https://github.com/cyfdecyf/cow" target="_blank">分布式科学上网姿势 (COW)</a></span>
+                    <span class="project-stack">Golang · Linux</span>
+                </div>
+                <div class="project-meta">Jun 2014 – present · <i class="fa fa-users"></i> personal project, in collaboration</div>
+                <ul class="project-desc">
+                    <li>Fixed file descriptor exhaustion bug due to improper connection closure</li>
+                    <li>Implemented Chord-based hashing for URL routing, achieving stable &amp; reliable traffic distribution</li>
+                    <li>Reduced average latency by 12% under high load (quantified)</li>
+                </ul>
+            </div>
+
+            <!-- Project 2: LaTeX resume -->
+            <div class="project-item">
+                <div class="project-header">
+                    <span class="project-name"><a href="https://github.com/billryan/resume" target="_blank">LaTeX 简历模板</a></span>
+                    <span class="project-stack">LaTeX · Python</span>
+                </div>
+                <div class="project-meta">May 2015 – present · <i class="fa fa-github"></i> personal project</div>
+                <ul class="project-desc">
+                    <li>Easily customizable and extensible template with modular sections</li>
+                    <li>Full Unicode &amp; FontAwesome 4.5.0 support, compiled with XeLaTeX</li>
+                    <li>Adopted by 200+ users, featured in LaTeX community</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="section">
+            <div class="section-title"><i class="fa fa-wrench"></i> IT Skills</div>
+            <div class="badge-list">
+                <span class="skill"><i class="fa fa-code"></i> C</span>
+                <span class="skill"><i class="fa fa-code"></i> Python</span>
+                <span class="skill"><i class="fa fa-code"></i> C++</span>
+                <span class="skill"><i class="fa fa-code"></i> Java</span>
+                <span class="skill"><i class="fa fa-linux"></i> Linux</span>
+                <span class="skill"><i class="fa fa-database"></i> MySQL</span>
+                <span class="skill"><i class="fa fa-git"></i> Git</span>
+                <span class="skill"><i class="fa fa-cloud"></i> Docker</span>
+            </div>
+            <div style="margin-top:0.6rem; font-size:0.95rem; color:#2a4a62;">
+                <i class="fa fa-terminal"></i> Development: vim, tmux, gdb, valgrind
+            </div>
+        </div>
+
+        <!-- AWARDS -->
+        <div class="section">
+            <div class="section-title"><i class="fa fa-trophy"></i> Awards</div>
+            <div class="awards">
+                <span class="award-item"><i class="fa fa-star"></i> 1st place, xxx competition</span>
+                <span class="award-date">Jun 2013</span>
+            </div>
+            <div class="awards" style="margin-top:0.3rem;">
+                <span class="award-item"><i class="fa fa-medal"></i> National scholarship (top 5%)</span>
+                <span class="award-date">2015</span>
+            </div>
+        </div>
+
+        <!-- OTHER -->
+        <div class="section">
+            <div class="section-title"><i class="fa fa-globe"></i> Other</div>
+            <div class="other-item">
+                <span class="info"><i class="fa fa-rss"></i> <a href="#">http://blog.yours.me</a></span>
+                <span class="info"><i class="fa fa-github"></i> <a href="https://github.com/username" target="_blank">github.com/username</a></span>
+                <span class="info"><i class="fa fa-language"></i> English – fluent (TOEFL 105)</span>
+                <span class="info"><i class="fa fa-certificate"></i> TOEFL 105 · GRE 325</span>
+            </div>
+        </div>
+
+        <!-- tiny footer / meta -->
+        <hr />
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#4b6f86; flex-wrap:wrap;">
+            <span><i class="fa fa-file-text-o"></i> updated March 2026</span>
+            <span><i class="fa fa-print"></i> static resume · built with <i class="fa fa-heart" style="color:#b34b4b;"></i></span>
+        </div>
+    </div>
+</body>
+</html>
