@@ -8,6 +8,7 @@ if [ ! -d /var/lib/mysql/mysql ]; then
     cat > /tmp/init.sql <<EOF
 USE mysql;
 FLUSH PRIVILEGES;
+DELETE FROM mysql.user WHERE User='';
 ALTER USER 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}';
 DROP DATABASE IF EXISTS test;
 CREATE DATABASE IF NOT EXISTS \`${MYSQL_DATABASE}\`;
@@ -22,5 +23,3 @@ EOF
 else
     echo "[init] datadir exists, skipping"
 fi
-
-exec mysqld --user=mysql --console
