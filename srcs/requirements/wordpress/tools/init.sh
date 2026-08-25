@@ -1,38 +1,43 @@
 #!/bin/bash
 set -e
 
+WP_PATH=/var/www/html
+
 until mariadb -h "${MYSQL_HOST}" -u "${MYSQL_USER}" -p"${MYSQL_PASSWORD}" -e "SELECT 1;" &>/dev/null; do
     echo "[wp] waiting for mariadb..."
     sleep 2
 done
 echo "[wp] mariadb is up"
 
-if [ ! -f /var/www/html/wp-config.php ]; then
-    echo "[wp] installing wordpress"
-    wp core download --allow-root --path=/var/www/html
-
-    wp config create --allow-root --path=/var/www/html \
+if [ ! -f ${WP_PATH}/wp-config.php ]; then
+    echo "[wp] downloading core"
+    wp core download --allow-root --path=${WP_PATH}
+    wp config create --allow-root --path=${WP_PATH} \
         --dbname="${MYSQL_DATABASE}" \
         --dbuser="${MYSQL_USER}" \
         --dbpass="${MYSQL_PASSWORD}" \
         --dbhost="${MYSQL_HOST}"
+fi
 
-    wp core install --allow-root --path=/var/www/html \
+if ! wp core is-installed --allow-root --path=${WP_PATH}; then
+    echo "[wp] installing core"
+    wp core install --allow-root --path=${WP_PATH} \
         --url="https://${DOMAIN_NAME}" \
         --title="${WP_TITLE}" \
         --admin_user="${WP_ADMIN_USER}" \
         --admin_password="${WP_ADMIN_PASSWORD}" \
         --admin_email="${WP_ADMIN_EMAIL}" \
         --skip-email
+fi
 
-    wp user create --allow-root --path=/var/www/html \
+if ! wp user get "${WP_USER}" --allow-root --path=${WP_PATH} &>/dev/null; then
+    echo "[wp] creating user"
+    wp user create --allow-root --path=${WP_PATH} \
         "${WP_USER}" "${WP_USER_EMAIL}" \
         --role=author --user_pass="${WP_USER_PASSWORD}"
-
-    chown -R www-data:www-data /var/www/html
-    echo "[wp] install complete"
-else
-    echo "[wp] already installed, skipping"
 fi
+
+chown -R www-data:www-data ${WP_PATH}
+echo "[wp] ready"
 
 exec php-fpm8.2 -F
