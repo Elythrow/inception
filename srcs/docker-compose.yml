@@ -40,7 +40,7 @@ services:
     restart: always
     secrets:
       - db_password
-      - db_root_password\
+      - db_root_password
 
   wordpress:
     build: ./requirements/wordpress
@@ -66,10 +66,19 @@ services:
     env_file: .env
     depends_on:
       - wordpress
+      - static-site
     ports:
       - "443:443"
     volumes:
       - wordpress_data:/var/www/html
+    networks:
+      - inception
+    restart: always
+
+  static-site:
+    build: ./bonus/static-site
+    container_name: static-site
+    image: static-site
     networks:
       - inception
     restart: always
