@@ -5,10 +5,5 @@ Downloading WordPress 7.1 (en_US)...
 md5 hash verified: 51db0c3bd4f2332b25f9c23e17983047
 Success: WordPress downloaded.
 Success: Generated 'wp-config.php' file.
-Success: WordPress installed successfully.
-Success: Created user 2.
-[wp] install complete
-[25-Aug-2026 16:50:33] ERROR: [/etc/php/8.2/fpm/pool.d/www.conf:1] value is NULL for a ZEND_INI_PARSER_ENTRY
-[25-Aug-2026 16:50:33] ERROR: Unable to include /etc/php/8.2/fpm/pool.d/www.conf from /etc/php/8.2/fpm/php-fpm.conf at line 1
-[25-Aug-2026 16:50:33] ERROR: failed to load configuration file '/etc/php/8.2/fpm/php-fpm.conf'
-[25-Aug-2026 16:50:33] ERROR: FPM initialization failed
+WordPress is already installed.
+Error: The 'editor' username is already registered.
