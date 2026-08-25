@@ -2,6 +2,7 @@
 set -e
 
 if [ ! -d /var/lib/mysql/mysql ]; then
+    echo "[init] first boot, initialising datadir"
     mysql_install_db --user=mysql --datadir=/var/lib/mysql > /dev/null
 
     cat > /tmp/init.sql <<EOF
@@ -17,6 +18,9 @@ EOF
 
     mysqld --user=mysql --bootstrap < /tmp/init.sql
     rm -f /tmp/init.sql
+    echo "[init] done"
+else
+    echo "[init] datadir exists, skipping"
 fi
 
 exec mysqld --user=mysql --console
