@@ -5,6 +5,8 @@ RUN apt-get update && apt-get install -y mariadb-server \
 
 COPY conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 COPY tools/init.sh /usr/local/bin/init.sh
+
+RUN mkdir -p /run/mysqld && chown -R mysql:mysql /run/mysqld /var/lib/mysql
 RUN chmod +x /usr/local/bin/init.sh
 
 EXPOSE 3306
