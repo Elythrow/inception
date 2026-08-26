@@ -1,6 +1,7 @@
 COMPOSE = docker compose -f srcs/docker-compose.yml
 
 all:
+	@mkdir -p /home/gbazin/data/mariadb /home/gbazin/data/wordpress 
 	$(COMPOSE) up -d --build
 
 bonus:

@@ -31,7 +31,7 @@ services:
   mariadb:
     build: ./requirements/mariadb
     container_name: mariadb
-    image: mariadb
+    image: mariadb:inception
     env_file: .env
     volumes:
       - mariadb_data:/var/lib/mysql
@@ -45,7 +45,7 @@ services:
   wordpress:
     build: ./requirements/wordpress
     container_name: wordpress
-    image: wordpress
+    image: wordpress:inception
     env_file: .env
     depends_on:
       - mariadb
@@ -62,7 +62,7 @@ services:
   nginx:
     build: ./requirements/nginx
     container_name: nginx
-    image: nginx
+    image: nginx:inception
     env_file: .env
     depends_on:
       - wordpress
